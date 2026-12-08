@@ -36,10 +36,14 @@ export async function getUserId(): Promise<string | null> {
   }
 }
 
-export async function requireRestaurant() {
+export async function getRestaurant() {
   const userId = await getUserId();
-  if (!userId) redirect("/ingresar");
-  const restaurant = await db.restaurant.findUnique({ where: { userId } });
+  if (!userId) return null;
+  return db.restaurant.findUnique({ where: { userId } });
+}
+
+export async function requireRestaurant() {
+  const restaurant = await getRestaurant();
   if (!restaurant) redirect("/ingresar");
   return restaurant;
 }

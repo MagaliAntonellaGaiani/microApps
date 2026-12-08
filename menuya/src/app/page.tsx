@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { getUserId } from "@/lib/auth";
+import { getRestaurant } from "@/lib/auth";
 import { IconCheck } from "@/components/icons";
 
 const features = [
@@ -26,7 +26,8 @@ const faqs = [
 ];
 
 export default async function Home() {
-  const loggedIn = Boolean(await getUserId());
+  const loggedIn = Boolean(await getRestaurant());
+  const startHref = loggedIn ? "/panel" : "/registro";
 
   return (
     <div className="overflow-hidden">
@@ -59,7 +60,7 @@ export default async function Home() {
             Cargá tus platos, cambiá precios cuando quieras y marcá lo que no hay. Tus clientes escanean y piden, sin bajarse nada.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/registro" className="btn-primary px-7 py-3.5 text-base">Crear mi menú gratis</Link>
+            <Link href={startHref} className="btn-primary px-7 py-3.5 text-base">{loggedIn ? "Cargar mi menú" : "Crear mi menú gratis"}</Link>
             <Link href="/m/cafe-lunares" className="btn-ghost px-7 py-3.5 text-base">Ver un ejemplo</Link>
           </div>
           <p className="mt-4 text-sm text-ink/50">Sin tarjeta · Gratis para siempre hasta 20 platos</p>
@@ -101,6 +102,7 @@ export default async function Home() {
           <p className="mt-2 text-center text-white/60">Empezá gratis y pasate a Pro cuando tu local lo necesite.</p>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <Plan
+              href={startHref}
               name="Gratis"
               price="$0"
               period="para siempre"
@@ -108,6 +110,7 @@ export default async function Home() {
               cta="Empezar gratis"
             />
             <Plan
+              href={startHref}
               name="Pro"
               price="$6.900"
               period="por mes"
@@ -140,7 +143,7 @@ export default async function Home() {
           <div className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-black/10" />
           <h2 className="relative text-4xl font-semibold tracking-tight sm:text-5xl">Dejá de reimprimir la carta.</h2>
           <p className="relative mt-3 text-white/80">Armá tu menú hoy y tenelo en las mesas mañana.</p>
-          <Link href="/registro" className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">Crear mi menú gratis</Link>
+          <Link href={startHref} className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">{loggedIn ? "Cargar mi menú" : "Crear mi menú gratis"}</Link>
         </div>
       </section>
 
@@ -154,7 +157,7 @@ export default async function Home() {
   );
 }
 
-function Plan({ name, price, period, features, cta, highlight }: { name: string; price: string; period: string; features: string[]; cta: string; highlight?: boolean }) {
+function Plan({ name, price, period, features, cta, href, highlight }: { name: string; price: string; period: string; features: string[]; cta: string; href: string; highlight?: boolean }) {
   return (
     <div className={`relative rounded-3xl p-8 ${highlight ? "bg-white text-ink" : "bg-white/5 ring-1 ring-white/10"}`}>
       {highlight && <span className="absolute -top-3 right-8 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">El más elegido</span>}
@@ -171,7 +174,7 @@ function Plan({ name, price, period, features, cta, highlight }: { name: string;
           </li>
         ))}
       </ul>
-      <Link href="/registro" className={`mt-8 w-full py-3 ${highlight ? "btn-primary" : "btn bg-white text-ink hover:bg-cream"}`}>{cta}</Link>
+      <Link href={href} className={`mt-8 w-full py-3 ${highlight ? "btn-primary" : "btn bg-white text-ink hover:bg-cream"}`}>{cta}</Link>
     </div>
   );
 }
