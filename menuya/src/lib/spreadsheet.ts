@@ -1,5 +1,7 @@
 import * as XLSX from "xlsx";
-import type { Cell } from "./menu-import";
+import { MAX_IMPORT_ROWS, type Cell } from "./menu-import";
+
+const MAX_COLUMNS = 50;
 
 export function parseCsv(text: string): Cell[][] {
   const clean = text.replace(/^\uFEFF/, "");
@@ -38,10 +40,12 @@ export function parseCsv(text: string): Cell[][] {
 }
 
 export function parseWorkbook(buffer: ArrayBuffer): Cell[][] {
-  const workbook = XLSX.read(buffer, { type: "array", cellDates: true });
+  const workbook = XLSX.read(buffer, { type: "array", cellDates: true, dense: true, sheets: 0, sheetRows: MAX_IMPORT_ROWS + 50 });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
-  if (!sheet) return [];
-  const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, raw: true, defval: null, blankrows: true });
+  if (!sheet?.["!ref"]) return [];
+  const range = XLSX.utils.decode_range(sheet["!ref"]);
+  range.e.c = Math.min(range.e.c, range.s.c + MAX_COLUMNS - 1);
+  const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, raw: true, defval: null, blankrows: true, range });
   return rows.map((r) =>
     r.map((c): Cell => (c instanceof Date ? c.toLocaleDateString("es-AR") : c === undefined ? null : (c as Cell))),
   );
