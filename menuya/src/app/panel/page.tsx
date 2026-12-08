@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { requireRestaurant } from "@/lib/auth";
 import { MenuEditor } from "@/components/menu-editor";
+import { ImportButton } from "@/components/import-dialog";
 
 export const metadata = { title: "Mi menú · MenuYa" };
 
@@ -22,7 +23,8 @@ export default async function PanelPage() {
           <h1 className="text-4xl font-semibold tracking-tight">Tu menú</h1>
           <p className="mt-1 text-sm text-ink/60">Los cambios se ven al instante en el QR. Tocá &quot;Disponible&quot; para marcar algo sin stock.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <ImportButton />
           <Stat label="Platos" value={String(total)} />
           <Stat label="Sin stock" value={String(outOfStock)} />
         </div>
