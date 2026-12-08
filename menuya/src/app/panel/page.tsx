@@ -21,7 +21,7 @@ export default async function PanelPage() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-brand">Hola, {restaurant.name}</p>
-          <h1 className="font-serif text-4xl font-semibold tracking-tight">Tu menú</h1>
+          <h1 className="text-4xl font-semibold tracking-tight">Tu menú</h1>
           <p className="mt-1 text-sm text-ink/60">Los cambios se ven al instante en el QR. Tocá &quot;Disponible&quot; para marcar algo sin stock.</p>
         </div>
         <div className="flex gap-3">

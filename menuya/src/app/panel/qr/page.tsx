@@ -15,7 +15,7 @@ export default async function QrPage() {
   return (
     <>
       <div className="mb-8">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight">Tu código QR</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">Tu código QR</h1>
         <p className="mt-1 text-sm text-ink/60">Imprimilo y ponelo en las mesas. Aunque cambies precios o platos, el QR sigue siendo el mismo.</p>
       </div>
 
@@ -43,11 +43,11 @@ export default async function QrPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={restaurant.logoUrl} alt="" className="mx-auto mb-3 size-16 rounded-full border-4 border-white/80 object-cover" />
               )}
-              <p className="font-serif text-3xl leading-tight font-semibold">{restaurant.name}</p>
+              <p className="text-3xl leading-tight font-semibold">{restaurant.name}</p>
             </div>
             <div className="px-8 pt-6 pb-8">
               <p className="text-xs font-semibold tracking-[.2em] text-ink/45 uppercase">Escaneá y mirá</p>
-              <p className="mb-5 font-serif text-2xl font-semibold">nuestro menú</p>
+              <p className="mb-5 text-2xl font-semibold">nuestro menú</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={png} alt="Código QR del menú" className="mx-auto size-56" />
               <p className="mt-5 text-[11px] text-ink/40">Apuntá la cámara del celu al código</p>

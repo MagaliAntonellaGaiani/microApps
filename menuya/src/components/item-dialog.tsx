@@ -47,7 +47,7 @@ export function ItemDialog({
     <div className="fixed inset-0 z-50 grid place-items-end bg-ink/40 backdrop-blur-sm sm:place-items-center" onClick={onClose}>
       <div className="card w-full max-w-lg rounded-b-none p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-serif text-2xl font-semibold">{item ? "Editar plato" : "Nuevo plato"}</h2>
+          <h2 className="text-2xl font-semibold">{item ? "Editar plato" : "Nuevo plato"}</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><IconX /></button>
         </div>
         <form action={submit} className="space-y-4">

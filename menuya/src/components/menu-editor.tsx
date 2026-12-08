@@ -27,7 +27,7 @@ export function MenuEditor({ categories }: { categories: CategoryData[] }) {
       {categories.length === 0 && (
         <div className="card flex flex-col items-center px-6 py-14 text-center">
           <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-brand/10 text-2xl text-brand"><IconPlus className="size-7" /></span>
-          <h2 className="font-serif text-2xl font-semibold">Empezá por una categoría</h2>
+          <h2 className="text-2xl font-semibold">Empezá por una categoría</h2>
           <p className="mt-1 max-w-sm text-sm text-ink/60">Por ejemplo: Cafetería, Desayunos, Platos principales, Bebidas o Postres.</p>
         </div>
       )}
@@ -127,7 +127,7 @@ function CategoryName({ category, onRename }: { category: CategoryData; onRename
   if (!editing) {
     return (
       <button className="group/name flex items-center gap-2 text-left" onClick={() => setEditing(true)} title="Cambiar nombre">
-        <h2 className="font-serif text-xl font-semibold">{category.name}</h2>
+        <h2 className="text-xl font-semibold">{category.name}</h2>
         <IconEdit className="size-3.5 text-ink/30 opacity-0 transition group-hover/name:opacity-100" />
       </button>
     );
@@ -141,7 +141,7 @@ function CategoryName({ category, onRename }: { category: CategoryData; onRename
         if (name.trim() && name !== category.name) onRename(name);
       }}
     >
-      <input name="name" defaultValue={category.name} autoFocus onBlur={(e) => e.currentTarget.form?.requestSubmit()} className="input py-1.5 font-serif text-lg" />
+      <input name="name" defaultValue={category.name} autoFocus onBlur={(e) => e.currentTarget.form?.requestSubmit()} className="input py-1.5 text-lg" />
     </form>
   );
 }

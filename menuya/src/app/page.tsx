@@ -52,8 +52,8 @@ export default async function Home() {
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand shadow-sm">
             <span className="size-1.5 rounded-full bg-brand" /> Para bares, cafés y restaurantes
           </span>
-          <h1 className="mt-5 font-serif text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-            Tu menú digital con QR, <span className="text-brand italic">listo en 5 minutos.</span>
+          <h1 className="mt-5 text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+            Tu menú digital con QR, <span className="text-brand">listo en 5 minutos.</span>
           </h1>
           <p className="mt-5 max-w-lg text-lg text-ink/65">
             Cargá tus platos, cambiá precios cuando quieras y marcá lo que no hay. Tus clientes escanean y piden, sin bajarse nada.
@@ -69,7 +69,7 @@ export default async function Home() {
 
       <section className="bg-white py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="max-w-2xl font-serif text-4xl font-semibold tracking-tight">Todo lo que necesitás, nada que te complique.</h2>
+          <h2 className="max-w-2xl text-4xl font-semibold tracking-tight">Todo lo que necesitás, nada que te complique.</h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
               <div key={f.title} className="rounded-3xl bg-cream p-7">
@@ -83,11 +83,11 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-24">
-        <h2 className="text-center font-serif text-4xl font-semibold tracking-tight">Así de fácil</h2>
+        <h2 className="text-center text-4xl font-semibold tracking-tight">Así de fácil</h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {steps.map((s) => (
             <div key={s.n} className="text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-full bg-ink font-serif text-2xl font-semibold text-white">{s.n}</span>
+              <span className="mx-auto grid size-14 place-items-center rounded-full bg-ink text-2xl font-semibold text-white">{s.n}</span>
               <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
               <p className="mt-1 text-sm text-ink/60">{s.text}</p>
             </div>
@@ -97,7 +97,7 @@ export default async function Home() {
 
       <section id="planes" className="scroll-mt-10 bg-ink py-24 text-white">
         <div className="mx-auto max-w-4xl px-5">
-          <h2 className="text-center font-serif text-4xl font-semibold tracking-tight">Planes simples</h2>
+          <h2 className="text-center text-4xl font-semibold tracking-tight">Planes simples</h2>
           <p className="mt-2 text-center text-white/60">Empezá gratis y pasate a Pro cuando tu local lo necesite.</p>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <Plan
@@ -120,7 +120,7 @@ export default async function Home() {
       </section>
 
       <section id="preguntas" className="mx-auto max-w-3xl scroll-mt-10 px-5 py-24">
-        <h2 className="text-center font-serif text-4xl font-semibold tracking-tight">Preguntas frecuentes</h2>
+        <h2 className="text-center text-4xl font-semibold tracking-tight">Preguntas frecuentes</h2>
         <div className="mt-10 space-y-3">
           {faqs.map((f) => (
             <details key={f.q} className="group card px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
@@ -138,7 +138,7 @@ export default async function Home() {
         <div className="relative overflow-hidden rounded-[40px] bg-brand px-8 py-16 text-center text-white">
           <div className="pointer-events-none absolute -top-20 -left-20 size-72 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-black/10" />
-          <h2 className="relative font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Dejá de reimprimir la carta.</h2>
+          <h2 className="relative text-4xl font-semibold tracking-tight sm:text-5xl">Dejá de reimprimir la carta.</h2>
           <p className="relative mt-3 text-white/80">Armá tu menú hoy y tenelo en las mesas mañana.</p>
           <Link href="/registro" className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">Crear mi menú gratis</Link>
         </div>
@@ -160,7 +160,7 @@ function Plan({ name, price, period, features, cta, highlight }: { name: string;
       {highlight && <span className="absolute -top-3 right-8 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">El más elegido</span>}
       <h3 className="text-lg font-semibold">{name}</h3>
       <p className="mt-4">
-        <span className="font-serif text-5xl font-semibold">{price}</span>
+        <span className="text-5xl font-semibold">{price}</span>
         <span className={`ml-2 text-sm ${highlight ? "text-ink/50" : "text-white/50"}`}>{period}</span>
       </p>
       <ul className="mt-6 space-y-3 text-sm">
@@ -194,8 +194,8 @@ function PhoneMockup() {
         <div className="overflow-hidden rounded-[38px] bg-cream">
           <div className="h-28 bg-gradient-to-br from-brand to-[#b8401c]" />
           <div className="-mt-9 text-center">
-            <div className="mx-auto grid size-16 place-items-center rounded-full border-4 border-cream bg-white font-serif text-2xl font-semibold text-brand">L</div>
-            <p className="mt-2 font-serif text-xl font-semibold">Café Lunares</p>
+            <div className="mx-auto grid size-16 place-items-center rounded-full border-4 border-cream bg-white text-2xl font-semibold text-brand">L</div>
+            <p className="mt-2 text-xl font-semibold">Café Lunares</p>
             <p className="text-xs text-ink/50">Café de especialidad y pastelería</p>
           </div>
           <div className="flex gap-2 px-4 pt-4 text-xs font-medium">
