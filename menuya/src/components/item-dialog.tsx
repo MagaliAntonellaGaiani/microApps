@@ -54,7 +54,13 @@ export function ItemDialog({
           <h2 className="text-2xl font-semibold">{item ? "Editar plato" : "Nuevo plato"}</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><IconX /></button>
         </div>
-        <form action={submit} className="space-y-4">
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(new FormData(e.currentTarget));
+          }}
+        >
           <input type="hidden" name="itemId" value={item?.id ?? ""} />
           <input type="hidden" name="categoryId" value={categoryId} />
           <div className="flex gap-4">
