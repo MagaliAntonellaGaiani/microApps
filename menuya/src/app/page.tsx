@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { getUserId } from "@/lib/auth";
+import { getRestaurant } from "@/lib/auth";
 import { IconCheck } from "@/components/icons";
 
 const features = [
@@ -13,7 +13,7 @@ const features = [
 ];
 
 const steps = [
-  { n: "1", title: "Creá tu cuenta", text: "Solo con tu email. Gratis." },
+  { n: "1", title: "Creá tu cuenta", text: "Solo con tu email." },
   { n: "2", title: "Cargá tus platos", text: "Categorías, precios y fotos." },
   { n: "3", title: "Imprimí tu QR", text: "Y ponelo en las mesas." },
 ];
@@ -21,26 +21,27 @@ const steps = [
 const faqs = [
   { q: "¿Mis clientes tienen que bajarse una app?", a: "No. Escanean el QR con la cámara del celular y el menú se abre directo en el navegador." },
   { q: "Si cambio los precios, ¿tengo que imprimir otro QR?", a: "No. El QR siempre lleva al mismo menú, y lo que cambies se actualiza solo." },
-  { q: "¿Puedo probarlo sin pagar?", a: "Sí. El plan gratis no vence nunca. Cuando necesites más platos o sacar nuestra marca, te pasás a Pro." },
+  { q: "¿Cuánto cuesta?", a: "$6.900 por mes, con todo incluido y platos ilimitados. Cancelás cuando quieras, sin permanencia." },
   { q: "¿Sirve para cualquier tipo de local?", a: "Sí: cafeterías, bares, restaurantes, heladerías, food trucks, panaderías y rotiserías." },
 ];
 
 export default async function Home() {
-  const loggedIn = Boolean(await getUserId());
+  const loggedIn = Boolean(await getRestaurant());
+  const startHref = loggedIn ? "/panel" : "/registro";
 
   return (
     <div className="overflow-hidden">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo />
         <nav className="flex items-center gap-2">
-          <a href="#planes" className="hidden px-3 text-sm font-medium text-ink/70 hover:text-ink sm:block">Planes</a>
+          <a href="#planes" className="hidden px-3 text-sm font-medium text-ink/70 hover:text-ink sm:block">Precio</a>
           <a href="#preguntas" className="hidden px-3 text-sm font-medium text-ink/70 hover:text-ink sm:block">Preguntas</a>
           {loggedIn ? (
             <Link href="/panel" className="btn-dark">Ir a mi panel</Link>
           ) : (
             <>
               <Link href="/ingresar" className="btn text-ink/80 hover:text-ink">Entrar</Link>
-              <Link href="/registro" className="btn-primary">Probar gratis</Link>
+              <Link href="/registro" className="btn-primary">Empezar</Link>
             </>
           )}
         </nav>
@@ -52,24 +53,24 @@ export default async function Home() {
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand shadow-sm">
             <span className="size-1.5 rounded-full bg-brand" /> Para bares, cafés y restaurantes
           </span>
-          <h1 className="mt-5 font-serif text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-            Tu menú digital con QR, <span className="text-brand italic">listo en 5 minutos.</span>
+          <h1 className="mt-5 text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+            Tu menú digital con QR, <span className="text-brand">listo en 5 minutos.</span>
           </h1>
           <p className="mt-5 max-w-lg text-lg text-ink/65">
             Cargá tus platos, cambiá precios cuando quieras y marcá lo que no hay. Tus clientes escanean y piden, sin bajarse nada.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/registro" className="btn-primary px-7 py-3.5 text-base">Crear mi menú gratis</Link>
+            <Link href={startHref} className="btn-primary px-7 py-3.5 text-base">{loggedIn ? "Cargar mi menú" : "Crear mi menú"}</Link>
             <Link href="/m/cafe-lunares" className="btn-ghost px-7 py-3.5 text-base">Ver un ejemplo</Link>
           </div>
-          <p className="mt-4 text-sm text-ink/50">Sin tarjeta · Gratis para siempre hasta 20 platos</p>
+          <p className="mt-4 text-sm text-ink/50">$6.900 por mes · Platos ilimitados · Cancelás cuando quieras</p>
         </div>
         <PhoneMockup />
       </section>
 
       <section className="bg-white py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="max-w-2xl font-serif text-4xl font-semibold tracking-tight">Todo lo que necesitás, nada que te complique.</h2>
+          <h2 className="max-w-2xl text-4xl font-semibold tracking-tight">Todo lo que necesitás, nada que te complique.</h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
               <div key={f.title} className="rounded-3xl bg-cream p-7">
@@ -83,11 +84,11 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-24">
-        <h2 className="text-center font-serif text-4xl font-semibold tracking-tight">Así de fácil</h2>
+        <h2 className="text-center text-4xl font-semibold tracking-tight">Así de fácil</h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {steps.map((s) => (
             <div key={s.n} className="text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-full bg-ink font-serif text-2xl font-semibold text-white">{s.n}</span>
+              <span className="mx-auto grid size-14 place-items-center rounded-full bg-ink text-2xl font-semibold text-white">{s.n}</span>
               <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
               <p className="mt-1 text-sm text-ink/60">{s.text}</p>
             </div>
@@ -97,22 +98,16 @@ export default async function Home() {
 
       <section id="planes" className="scroll-mt-10 bg-ink py-24 text-white">
         <div className="mx-auto max-w-4xl px-5">
-          <h2 className="text-center font-serif text-4xl font-semibold tracking-tight">Planes simples</h2>
-          <p className="mt-2 text-center text-white/60">Empezá gratis y pasate a Pro cuando tu local lo necesite.</p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <h2 className="text-center text-4xl font-semibold tracking-tight">Un solo precio, todo incluido</h2>
+          <p className="mt-2 text-center text-white/60">Una suscripción mensual. Sin permanencia: cancelás cuando quieras.</p>
+          <div className="mx-auto mt-12 max-w-md">
             <Plan
-              name="Gratis"
-              price="$0"
-              period="para siempre"
-              features={["Hasta 20 platos", "Código QR para imprimir", "Tu logo y tus colores", "Botón sin stock", "Marca “Hecho con MenuYa”"]}
-              cta="Empezar gratis"
-            />
-            <Plan
-              name="Pro"
+              href={startHref}
+              name="MenuYa"
               price="$6.900"
               period="por mes"
-              features={["Platos ilimitados", "Sin la marca MenuYa", "Todo lo del plan gratis", "Soporte por WhatsApp"]}
-              cta="Probar Pro"
+              features={["Platos y categorías ilimitados", "Código QR para imprimir", "Tu logo, tu portada y tus colores", "Botón sin stock", "WhatsApp e Instagram en el menú", "Soporte por WhatsApp"]}
+              cta={loggedIn ? "Ir a mi panel" : "Suscribirme"}
               highlight
             />
           </div>
@@ -120,7 +115,7 @@ export default async function Home() {
       </section>
 
       <section id="preguntas" className="mx-auto max-w-3xl scroll-mt-10 px-5 py-24">
-        <h2 className="text-center font-serif text-4xl font-semibold tracking-tight">Preguntas frecuentes</h2>
+        <h2 className="text-center text-4xl font-semibold tracking-tight">Preguntas frecuentes</h2>
         <div className="mt-10 space-y-3">
           {faqs.map((f) => (
             <details key={f.q} className="group card px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
@@ -138,9 +133,9 @@ export default async function Home() {
         <div className="relative overflow-hidden rounded-[40px] bg-brand px-8 py-16 text-center text-white">
           <div className="pointer-events-none absolute -top-20 -left-20 size-72 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-black/10" />
-          <h2 className="relative font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Dejá de reimprimir la carta.</h2>
+          <h2 className="relative text-4xl font-semibold tracking-tight sm:text-5xl">Dejá de reimprimir la carta.</h2>
           <p className="relative mt-3 text-white/80">Armá tu menú hoy y tenelo en las mesas mañana.</p>
-          <Link href="/registro" className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">Crear mi menú gratis</Link>
+          <Link href={startHref} className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">{loggedIn ? "Cargar mi menú" : "Crear mi menú"}</Link>
         </div>
       </section>
 
@@ -154,13 +149,13 @@ export default async function Home() {
   );
 }
 
-function Plan({ name, price, period, features, cta, highlight }: { name: string; price: string; period: string; features: string[]; cta: string; highlight?: boolean }) {
+function Plan({ name, price, period, features, cta, href, highlight }: { name: string; price: string; period: string; features: string[]; cta: string; href: string; highlight?: boolean }) {
   return (
     <div className={`relative rounded-3xl p-8 ${highlight ? "bg-white text-ink" : "bg-white/5 ring-1 ring-white/10"}`}>
       {highlight && <span className="absolute -top-3 right-8 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">El más elegido</span>}
       <h3 className="text-lg font-semibold">{name}</h3>
       <p className="mt-4">
-        <span className="font-serif text-5xl font-semibold">{price}</span>
+        <span className="text-5xl font-semibold">{price}</span>
         <span className={`ml-2 text-sm ${highlight ? "text-ink/50" : "text-white/50"}`}>{period}</span>
       </p>
       <ul className="mt-6 space-y-3 text-sm">
@@ -171,7 +166,7 @@ function Plan({ name, price, period, features, cta, highlight }: { name: string;
           </li>
         ))}
       </ul>
-      <Link href="/registro" className={`mt-8 w-full py-3 ${highlight ? "btn-primary" : "btn bg-white text-ink hover:bg-cream"}`}>{cta}</Link>
+      <Link href={href} className={`mt-8 w-full py-3 ${highlight ? "btn-primary" : "btn bg-white text-ink hover:bg-cream"}`}>{cta}</Link>
     </div>
   );
 }
@@ -194,8 +189,8 @@ function PhoneMockup() {
         <div className="overflow-hidden rounded-[38px] bg-cream">
           <div className="h-28 bg-gradient-to-br from-brand to-[#b8401c]" />
           <div className="-mt-9 text-center">
-            <div className="mx-auto grid size-16 place-items-center rounded-full border-4 border-cream bg-white font-serif text-2xl font-semibold text-brand">L</div>
-            <p className="mt-2 font-serif text-xl font-semibold">Café Lunares</p>
+            <div className="mx-auto grid size-16 place-items-center rounded-full border-4 border-cream bg-white text-2xl font-semibold text-brand">L</div>
+            <p className="mt-2 text-xl font-semibold">Café Lunares</p>
             <p className="text-xs text-ink/50">Café de especialidad y pastelería</p>
           </div>
           <div className="flex gap-2 px-4 pt-4 text-xs font-medium">

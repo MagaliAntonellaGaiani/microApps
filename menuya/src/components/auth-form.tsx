@@ -34,12 +34,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       </div>
       {state?.error && <p className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{state.error}</p>}
       <button className="btn-primary w-full py-3" disabled={pending}>
-        {pending ? "Un segundito..." : isRegister ? "Crear mi menú gratis" : "Entrar"}
+        {pending ? "Un segundito..." : isRegister ? "Crear mi cuenta" : "Entrar"}
       </button>
       <p className="text-center text-sm text-ink/60">
         {isRegister ? "¿Ya tenés cuenta? " : "¿Todavía no tenés cuenta? "}
         <Link className="font-semibold text-brand hover:underline" href={isRegister ? "/ingresar" : "/registro"}>
-          {isRegister ? "Entrá acá" : "Creala gratis"}
+          {isRegister ? "Entrá acá" : "Creala acá"}
         </Link>
       </p>
     </form>

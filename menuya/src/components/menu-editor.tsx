@@ -19,15 +19,25 @@ type CategoryData = { id: string; name: string; items: ItemData[] };
 export function MenuEditor({ categories }: { categories: CategoryData[] }) {
   const [dialog, setDialog] = useState<{ categoryId: string; item?: ItemData } | null>(null);
   const [newCategory, setNewCategory] = useState("");
+  const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
-  const run = (fn: () => Promise<unknown>) => startTransition(async () => void (await fn()));
+  const run = (fn: () => Promise<unknown>) =>
+    startTransition(async () => {
+      setError("");
+      try {
+        const result = await fn();
+        if (result && typeof result === "object" && "error" in result && typeof result.error === "string") setError(result.error);
+      } catch {
+        setError("No se pudo guardar. Revisá tu conexión y probá de nuevo.");
+      }
+    });
 
   return (
     <div className={`space-y-6 ${pending ? "opacity-80" : ""}`}>
       {categories.length === 0 && (
         <div className="card flex flex-col items-center px-6 py-14 text-center">
           <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-brand/10 text-2xl text-brand"><IconPlus className="size-7" /></span>
-          <h2 className="font-serif text-2xl font-semibold">Empezá por una categoría</h2>
+          <h2 className="text-2xl font-semibold">Empezá por una categoría</h2>
           <p className="mt-1 max-w-sm text-sm text-ink/60">Por ejemplo: Cafetería, Desayunos, Platos principales, Bebidas o Postres.</p>
         </div>
       )}
@@ -108,14 +118,19 @@ export function MenuEditor({ categories }: { categories: CategoryData[] }) {
         className="flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          const name = newCategory;
+          const name = newCategory.trim();
+          if (!name) {
+            setError("Escribí el nombre de la categoría, por ejemplo: Postres.");
+            return;
+          }
           setNewCategory("");
           run(() => createCategory(name));
         }}
       >
         <input className="input bg-white" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} placeholder="Nueva categoría, ej: Postres" />
-        <button className="btn-dark shrink-0" disabled={!newCategory.trim()}><IconPlus /> Agregar categoría</button>
+        <button className="btn-primary shrink-0" disabled={pending}><IconPlus /> Agregar categoría</button>
       </form>
+      {error && <p className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>}
 
       {dialog && <ItemDialog categoryId={dialog.categoryId} item={dialog.item} onClose={() => setDialog(null)} />}
     </div>
@@ -127,7 +142,7 @@ function CategoryName({ category, onRename }: { category: CategoryData; onRename
   if (!editing) {
     return (
       <button className="group/name flex items-center gap-2 text-left" onClick={() => setEditing(true)} title="Cambiar nombre">
-        <h2 className="font-serif text-xl font-semibold">{category.name}</h2>
+        <h2 className="text-xl font-semibold">{category.name}</h2>
         <IconEdit className="size-3.5 text-ink/30 opacity-0 transition group-hover/name:opacity-100" />
       </button>
     );
@@ -141,7 +156,7 @@ function CategoryName({ category, onRename }: { category: CategoryData; onRename
         if (name.trim() && name !== category.name) onRename(name);
       }}
     >
-      <input name="name" defaultValue={category.name} autoFocus onBlur={(e) => e.currentTarget.form?.requestSubmit()} className="input py-1.5 font-serif text-lg" />
+      <input name="name" defaultValue={category.name} autoFocus onBlur={(e) => e.currentTarget.form?.requestSubmit()} className="input py-1.5 text-lg" />
     </form>
   );
 }

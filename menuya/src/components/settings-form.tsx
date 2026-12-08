@@ -29,7 +29,7 @@ export function SettingsForm({ restaurant, baseUrl }: { restaurant: Restaurant; 
     <form action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <section className="card space-y-4 p-6">
-          <h2 className="font-serif text-xl font-semibold">Datos del local</h2>
+          <h2 className="text-xl font-semibold">Datos del local</h2>
           <Field label="Nombre" name="name" defaultValue={restaurant.name} required />
           <div>
             <label className="label" htmlFor="slug">Dirección de tu menú</label>
@@ -46,7 +46,7 @@ export function SettingsForm({ restaurant, baseUrl }: { restaurant: Restaurant; 
         </section>
 
         <section className="card space-y-4 p-6">
-          <h2 className="font-serif text-xl font-semibold">Contacto</h2>
+          <h2 className="text-xl font-semibold">Contacto</h2>
           <Field label="Dirección" name="address" defaultValue={restaurant.address} placeholder="Ej: Av. Corrientes 1234, CABA" />
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="WhatsApp" name="whatsapp" defaultValue={restaurant.whatsapp} placeholder="Ej: 5491112345678" />
@@ -57,7 +57,7 @@ export function SettingsForm({ restaurant, baseUrl }: { restaurant: Restaurant; 
 
       <div className="space-y-6">
         <section className="card space-y-5 p-6">
-          <h2 className="font-serif text-xl font-semibold">Tu marca</h2>
+          <h2 className="text-xl font-semibold">Tu marca</h2>
           <div>
             <p className="label">Color principal</p>
             <div className="flex flex-wrap gap-2">

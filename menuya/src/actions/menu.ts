@@ -5,7 +5,6 @@ import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { requireRestaurant } from "@/lib/auth";
 import { saveImage } from "@/lib/upload";
-import { FREE_ITEM_LIMIT } from "@/lib/utils";
 
 type Result = { error?: string };
 
@@ -91,12 +90,6 @@ export async function saveItem(formData: FormData): Promise<Result> {
   }
 
   const { restaurant, category } = await ownedCategory(categoryId);
-  if (restaurant.plan === "free") {
-    const total = await db.item.count({ where: { category: { restaurantId: restaurant.id } } });
-    if (total >= FREE_ITEM_LIMIT) {
-      return { error: `El plan gratis permite hasta ${FREE_ITEM_LIMIT} platos. Pasate a Pro para cargar más.` };
-    }
-  }
   const count = await db.item.count({ where: { categoryId: category.id } });
   await db.item.create({ data: { name, description, price, imageUrl, categoryId: category.id, position: count } });
   refresh(restaurant.slug);

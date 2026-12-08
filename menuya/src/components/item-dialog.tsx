@@ -37,9 +37,13 @@ export function ItemDialog({
   function submit(formData: FormData) {
     if (removeImage) formData.set("removeImage", "on");
     startTransition(async () => {
-      const result = await saveItem(formData);
-      if (result.error) setError(result.error);
-      else onClose();
+      try {
+        const result = await saveItem(formData);
+        if (result.error) setError(result.error);
+        else onClose();
+      } catch {
+        setError("No se pudo guardar el plato. Revisá tu conexión y probá de nuevo.");
+      }
     });
   }
 
@@ -47,10 +51,16 @@ export function ItemDialog({
     <div className="fixed inset-0 z-50 grid place-items-end bg-ink/40 backdrop-blur-sm sm:place-items-center" onClick={onClose}>
       <div className="card w-full max-w-lg rounded-b-none p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-serif text-2xl font-semibold">{item ? "Editar plato" : "Nuevo plato"}</h2>
+          <h2 className="text-2xl font-semibold">{item ? "Editar plato" : "Nuevo plato"}</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><IconX /></button>
         </div>
-        <form action={submit} className="space-y-4">
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(new FormData(e.currentTarget));
+          }}
+        >
           <input type="hidden" name="itemId" value={item?.id ?? ""} />
           <input type="hidden" name="categoryId" value={categoryId} />
           <div className="flex gap-4">

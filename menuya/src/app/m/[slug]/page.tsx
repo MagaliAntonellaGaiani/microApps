@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { formatPrice, instagramLink, whatsappLink } from "@/lib/utils";
@@ -50,10 +49,10 @@ export default async function PublicMenuPage({ params }: Props) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={restaurant.logoUrl} alt={restaurant.name} className="size-full object-cover" />
               ) : (
-                <span className="font-serif text-4xl font-semibold" style={{ color }}>{restaurant.name.charAt(0)}</span>
+                <span className="text-4xl font-semibold" style={{ color }}>{restaurant.name.charAt(0)}</span>
               )}
             </div>
-            <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight">{restaurant.name}</h1>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight">{restaurant.name}</h1>
             {restaurant.description && <p className="mx-auto mt-1 max-w-sm text-sm text-ink/60">{restaurant.description}</p>}
             <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-medium">
               {restaurant.address && (
@@ -83,7 +82,7 @@ export default async function PublicMenuPage({ params }: Props) {
               <CategoryTabs categories={categories.map((c) => ({ id: c.id, name: c.name }))} color={color} />
               {categories.map((category) => (
                 <section key={category.id} id={`cat-${category.id}`} className="scroll-mt-16 pt-8">
-                  <h2 className="mb-3 flex items-center gap-3 font-serif text-2xl font-semibold">
+                  <h2 className="mb-3 flex items-center gap-3 text-2xl font-semibold">
                     {category.name}
                     <span className="h-px flex-1" style={{ background: `${color}40` }} />
                   </h2>
@@ -111,11 +110,6 @@ export default async function PublicMenuPage({ params }: Props) {
           )}
         </main>
 
-        {restaurant.plan === "free" && (
-          <footer className="pb-10 text-center text-xs text-ink/40">
-            Menú hecho con <Link href="/" className="font-semibold text-ink/60 hover:text-brand">MenuYa</Link>
-          </footer>
-        )}
       </div>
     </div>
   );
