@@ -37,9 +37,13 @@ export function ItemDialog({
   function submit(formData: FormData) {
     if (removeImage) formData.set("removeImage", "on");
     startTransition(async () => {
-      const result = await saveItem(formData);
-      if (result.error) setError(result.error);
-      else onClose();
+      try {
+        const result = await saveItem(formData);
+        if (result.error) setError(result.error);
+        else onClose();
+      } catch {
+        setError("No se pudo guardar el plato. Revisá tu conexión y probá de nuevo.");
+      }
     });
   }
 

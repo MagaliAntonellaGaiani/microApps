@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { db } from "@/lib/db";
 import { requireRestaurant } from "@/lib/auth";
-import { FREE_ITEM_LIMIT } from "@/lib/utils";
 import { MenuEditor } from "@/components/menu-editor";
 
 export const metadata = { title: "Mi menú · MenuYa" };
@@ -25,17 +23,10 @@ export default async function PanelPage() {
           <p className="mt-1 text-sm text-ink/60">Los cambios se ven al instante en el QR. Tocá &quot;Disponible&quot; para marcar algo sin stock.</p>
         </div>
         <div className="flex gap-3">
-          <Stat label="Platos" value={restaurant.plan === "free" ? `${total}/${FREE_ITEM_LIMIT}` : String(total)} />
+          <Stat label="Platos" value={String(total)} />
           <Stat label="Sin stock" value={String(outOfStock)} />
         </div>
       </div>
-
-      {restaurant.plan === "free" && total >= FREE_ITEM_LIMIT - 3 && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink px-5 py-4 text-white">
-          <p className="text-sm">Estás llegando al límite del plan gratis. Con <b>Pro</b> cargás platos ilimitados y sacás la marca MenuYa.</p>
-          <Link href="/#planes" className="btn-primary btn-sm">Ver Pro</Link>
-        </div>
-      )}
 
       <MenuEditor categories={categories} />
     </>

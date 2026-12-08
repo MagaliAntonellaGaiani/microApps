@@ -13,7 +13,7 @@ const features = [
 ];
 
 const steps = [
-  { n: "1", title: "Creá tu cuenta", text: "Solo con tu email. Gratis." },
+  { n: "1", title: "Creá tu cuenta", text: "Solo con tu email." },
   { n: "2", title: "Cargá tus platos", text: "Categorías, precios y fotos." },
   { n: "3", title: "Imprimí tu QR", text: "Y ponelo en las mesas." },
 ];
@@ -21,7 +21,7 @@ const steps = [
 const faqs = [
   { q: "¿Mis clientes tienen que bajarse una app?", a: "No. Escanean el QR con la cámara del celular y el menú se abre directo en el navegador." },
   { q: "Si cambio los precios, ¿tengo que imprimir otro QR?", a: "No. El QR siempre lleva al mismo menú, y lo que cambies se actualiza solo." },
-  { q: "¿Puedo probarlo sin pagar?", a: "Sí. El plan gratis no vence nunca. Cuando necesites más platos o sacar nuestra marca, te pasás a Pro." },
+  { q: "¿Cuánto cuesta?", a: "$6.900 por mes, con todo incluido y platos ilimitados. Cancelás cuando quieras, sin permanencia." },
   { q: "¿Sirve para cualquier tipo de local?", a: "Sí: cafeterías, bares, restaurantes, heladerías, food trucks, panaderías y rotiserías." },
 ];
 
@@ -34,14 +34,14 @@ export default async function Home() {
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo />
         <nav className="flex items-center gap-2">
-          <a href="#planes" className="hidden px-3 text-sm font-medium text-ink/70 hover:text-ink sm:block">Planes</a>
+          <a href="#planes" className="hidden px-3 text-sm font-medium text-ink/70 hover:text-ink sm:block">Precio</a>
           <a href="#preguntas" className="hidden px-3 text-sm font-medium text-ink/70 hover:text-ink sm:block">Preguntas</a>
           {loggedIn ? (
             <Link href="/panel" className="btn-dark">Ir a mi panel</Link>
           ) : (
             <>
               <Link href="/ingresar" className="btn text-ink/80 hover:text-ink">Entrar</Link>
-              <Link href="/registro" className="btn-primary">Probar gratis</Link>
+              <Link href="/registro" className="btn-primary">Empezar</Link>
             </>
           )}
         </nav>
@@ -60,10 +60,10 @@ export default async function Home() {
             Cargá tus platos, cambiá precios cuando quieras y marcá lo que no hay. Tus clientes escanean y piden, sin bajarse nada.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={startHref} className="btn-primary px-7 py-3.5 text-base">{loggedIn ? "Cargar mi menú" : "Crear mi menú gratis"}</Link>
+            <Link href={startHref} className="btn-primary px-7 py-3.5 text-base">{loggedIn ? "Cargar mi menú" : "Crear mi menú"}</Link>
             <Link href="/m/cafe-lunares" className="btn-ghost px-7 py-3.5 text-base">Ver un ejemplo</Link>
           </div>
-          <p className="mt-4 text-sm text-ink/50">Sin tarjeta · Gratis para siempre hasta 20 platos</p>
+          <p className="mt-4 text-sm text-ink/50">$6.900 por mes · Platos ilimitados · Cancelás cuando quieras</p>
         </div>
         <PhoneMockup />
       </section>
@@ -98,24 +98,16 @@ export default async function Home() {
 
       <section id="planes" className="scroll-mt-10 bg-ink py-24 text-white">
         <div className="mx-auto max-w-4xl px-5">
-          <h2 className="text-center text-4xl font-semibold tracking-tight">Planes simples</h2>
-          <p className="mt-2 text-center text-white/60">Empezá gratis y pasate a Pro cuando tu local lo necesite.</p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <h2 className="text-center text-4xl font-semibold tracking-tight">Un solo precio, todo incluido</h2>
+          <p className="mt-2 text-center text-white/60">Una suscripción mensual. Sin permanencia: cancelás cuando quieras.</p>
+          <div className="mx-auto mt-12 max-w-md">
             <Plan
               href={startHref}
-              name="Gratis"
-              price="$0"
-              period="para siempre"
-              features={["Hasta 20 platos", "Código QR para imprimir", "Tu logo y tus colores", "Botón sin stock", "Marca “Hecho con MenuYa”"]}
-              cta="Empezar gratis"
-            />
-            <Plan
-              href={startHref}
-              name="Pro"
+              name="MenuYa"
               price="$6.900"
               period="por mes"
-              features={["Platos ilimitados", "Sin la marca MenuYa", "Todo lo del plan gratis", "Soporte por WhatsApp"]}
-              cta="Probar Pro"
+              features={["Platos y categorías ilimitados", "Código QR para imprimir", "Tu logo, tu portada y tus colores", "Botón sin stock", "WhatsApp e Instagram en el menú", "Soporte por WhatsApp"]}
+              cta={loggedIn ? "Ir a mi panel" : "Suscribirme"}
               highlight
             />
           </div>
@@ -143,7 +135,7 @@ export default async function Home() {
           <div className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-black/10" />
           <h2 className="relative text-4xl font-semibold tracking-tight sm:text-5xl">Dejá de reimprimir la carta.</h2>
           <p className="relative mt-3 text-white/80">Armá tu menú hoy y tenelo en las mesas mañana.</p>
-          <Link href={startHref} className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">{loggedIn ? "Cargar mi menú" : "Crear mi menú gratis"}</Link>
+          <Link href={startHref} className="btn relative mt-8 bg-white px-8 py-3.5 text-base text-brand hover:bg-cream">{loggedIn ? "Cargar mi menú" : "Crear mi menú"}</Link>
         </div>
       </section>
 

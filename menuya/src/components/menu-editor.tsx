@@ -19,8 +19,18 @@ type CategoryData = { id: string; name: string; items: ItemData[] };
 export function MenuEditor({ categories }: { categories: CategoryData[] }) {
   const [dialog, setDialog] = useState<{ categoryId: string; item?: ItemData } | null>(null);
   const [newCategory, setNewCategory] = useState("");
+  const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
-  const run = (fn: () => Promise<unknown>) => startTransition(async () => void (await fn()));
+  const run = (fn: () => Promise<unknown>) =>
+    startTransition(async () => {
+      setError("");
+      try {
+        const result = await fn();
+        if (result && typeof result === "object" && "error" in result && typeof result.error === "string") setError(result.error);
+      } catch {
+        setError("No se pudo guardar. Revisá tu conexión y probá de nuevo.");
+      }
+    });
 
   return (
     <div className={`space-y-6 ${pending ? "opacity-80" : ""}`}>
@@ -108,14 +118,19 @@ export function MenuEditor({ categories }: { categories: CategoryData[] }) {
         className="flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          const name = newCategory;
+          const name = newCategory.trim();
+          if (!name) {
+            setError("Escribí el nombre de la categoría, por ejemplo: Postres.");
+            return;
+          }
           setNewCategory("");
           run(() => createCategory(name));
         }}
       >
         <input className="input bg-white" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} placeholder="Nueva categoría, ej: Postres" />
-        <button className="btn-dark shrink-0" disabled={!newCategory.trim()}><IconPlus /> Agregar categoría</button>
+        <button className="btn-primary shrink-0" disabled={pending}><IconPlus /> Agregar categoría</button>
       </form>
+      {error && <p className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>}
 
       {dialog && <ItemDialog categoryId={dialog.categoryId} item={dialog.item} onClose={() => setDialog(null)} />}
     </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { formatPrice, instagramLink, whatsappLink } from "@/lib/utils";
@@ -111,11 +110,6 @@ export default async function PublicMenuPage({ params }: Props) {
           )}
         </main>
 
-        {restaurant.plan === "free" && (
-          <footer className="pb-10 text-center text-xs text-ink/40">
-            Menú hecho con <Link href="/" className="font-semibold text-ink/60 hover:text-brand">MenuYa</Link>
-          </footer>
-        )}
       </div>
     </div>
   );

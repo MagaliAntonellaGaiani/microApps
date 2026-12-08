@@ -18,8 +18,6 @@ export function formatPrice(price: number) {
   return ars.format(price);
 }
 
-export const FREE_ITEM_LIMIT = 20;
-
 export function whatsappLink(phone: string) {
   return `https://wa.me/${phone.replace(/\D/g, "")}`;
 }
