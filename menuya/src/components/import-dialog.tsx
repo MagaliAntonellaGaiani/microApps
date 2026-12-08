@@ -75,7 +75,7 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
         const start = firstFilledRow(result.table);
         const first = result.table[start];
         const guess = guessColumns(first);
-        const header = guess.matched || !first.some((c) => typeof c === "number");
+        const header = guess.matched || !first.some((c) => cellText(c) !== "" && parsePriceValue(c) !== null);
         setHasHeader(header);
         setColumns(guess.matched ? guess.columns : guessWithoutHeader(header ? (result.table[start + 1] ?? []) : first));
         setDefaultCategory(result.categories?.[0] ?? "Menú");
