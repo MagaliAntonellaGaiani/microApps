@@ -33,8 +33,9 @@ export async function previewImport(formData: FormData): Promise<ImportPreview> 
 
   const ext = file.name.toLowerCase().split(".").pop() ?? "";
   let table: Cell[][];
+  let truncated = false;
   try {
-    if (["xlsx", "xls", "ods"].includes(ext)) table = parseWorkbook(await file.arrayBuffer());
+    if (["xlsx", "xls", "ods"].includes(ext)) ({ table, truncated } = parseWorkbook(await file.arrayBuffer()));
     else if (ext === "csv" || ext === "txt") table = parseCsv(decodeText(await file.arrayBuffer()));
     else return { error: "El archivo tiene que ser de Excel (.xlsx o .xls) o .csv." };
   } catch {
@@ -44,7 +45,7 @@ export async function previewImport(formData: FormData): Promise<ImportPreview> 
   const start = firstFilledRow(table);
   if (start < 0) return { error: "El archivo está vacío." };
   while (table[table.length - 1].every((c) => cellText(c) === "")) table.pop();
-  if (table.length - start > MAX_IMPORT_ROWS) {
+  if (truncated || table.length - start > MAX_IMPORT_ROWS) {
     return { error: `El archivo tiene más de ${MAX_IMPORT_ROWS} filas. Dividilo en varios archivos más chicos.` };
   }
 

@@ -39,16 +39,18 @@ export function parseCsv(text: string): Cell[][] {
   return table;
 }
 
-export function parseWorkbook(buffer: ArrayBuffer): Cell[][] {
+export function parseWorkbook(buffer: ArrayBuffer): { table: Cell[][]; truncated: boolean } {
   const workbook = XLSX.read(buffer, { type: "array", cellDates: true, dense: true, sheets: 0, sheetRows: MAX_IMPORT_ROWS + 50 });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
-  if (!sheet?.["!ref"]) return [];
+  if (!sheet?.["!ref"]) return { table: [], truncated: false };
+  const full = sheet["!fullref"] ? XLSX.utils.decode_range(sheet["!fullref"]) : null;
   const range = XLSX.utils.decode_range(sheet["!ref"]);
   range.e.c = Math.min(range.e.c, range.s.c + MAX_COLUMNS - 1);
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, raw: true, defval: null, blankrows: true, range });
-  return rows.map((r) =>
+  const table = rows.map((r) =>
     r.map((c): Cell => (c instanceof Date ? c.toLocaleDateString("es-AR") : c === undefined ? null : (c as Cell))),
   );
+  return { table, truncated: Boolean(full && full.e.r > range.e.r) };
 }
 
 export function buildTemplate(): Buffer {
