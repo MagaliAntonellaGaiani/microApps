@@ -70,7 +70,8 @@ export function parsePriceValue(value: Cell): number | null {
   if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? Math.round(value) : null;
   const text = cellText(value).replace(/[$\s]/g, "");
   if (!text) return null;
-  const n = Number(text.replace(/\./g, "").replace(",", "."));
+  const decimalPoint = !text.includes(",") && /^\d+\.\d{1,2}$/.test(text);
+  const n = Number(decimalPoint ? text : text.replace(/\./g, "").replace(",", "."));
   return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
 }
 
