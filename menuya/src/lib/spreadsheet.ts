@@ -40,7 +40,7 @@ export function parseCsv(text: string): Cell[][] {
 }
 
 export function parseWorkbook(buffer: ArrayBuffer): { table: Cell[][]; truncated: boolean } {
-  const workbook = XLSX.read(buffer, { type: "array", cellDates: true, dense: true, sheets: 0, sheetRows: MAX_IMPORT_ROWS + 50 });
+  const workbook = XLSX.read(buffer, { type: "array", cellDates: true, dense: true, sheets: 0, sheetRows: MAX_IMPORT_ROWS * 2 });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   if (!sheet?.["!ref"]) return { table: [], truncated: false };
   const full = sheet["!fullref"] ? XLSX.utils.decode_range(sheet["!fullref"]) : null;
