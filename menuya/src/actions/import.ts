@@ -45,7 +45,7 @@ export async function previewImport(formData: FormData): Promise<ImportPreview> 
   const start = firstFilledRow(table);
   if (start < 0) return { error: "El archivo está vacío." };
   while (table[table.length - 1].every((c) => cellText(c) === "")) table.pop();
-  if (truncated || table.length - start > MAX_IMPORT_ROWS) {
+  if (truncated || table.length - start > MAX_IMPORT_ROWS + 1) {
     return { error: `El archivo tiene más de ${MAX_IMPORT_ROWS} filas. Dividilo en varios archivos más chicos.` };
   }
 

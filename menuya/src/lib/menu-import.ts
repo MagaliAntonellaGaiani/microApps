@@ -102,6 +102,7 @@ export function rowsToImport(
     if (!name) issues.push({ line, message: "Falta el nombre del plato." });
     else if (price === null) issues.push({ line, message: `El precio de "${name}" no es válido.` });
     else if (!category) issues.push({ line, message: `Falta la categoría de "${name}".` });
+    else if (rows.length >= MAX_IMPORT_ROWS) issues.push({ line, message: `Supera el máximo de ${MAX_IMPORT_ROWS} platos por archivo.` });
     else rows.push({ line, category, name, description, price, available: parseAvailable(get(r, "available")) });
   }
   return { rows, issues };
