@@ -17,6 +17,14 @@ export type ImportPreview = {
 
 const key = (name: string) => name.trim().toLowerCase();
 
+function decodeText(buffer: ArrayBuffer) {
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+  } catch {
+    return new TextDecoder("windows-1252").decode(buffer);
+  }
+}
+
 export async function previewImport(formData: FormData): Promise<ImportPreview> {
   const restaurant = await requireRestaurant();
   const file = formData.get("file");
@@ -27,7 +35,7 @@ export async function previewImport(formData: FormData): Promise<ImportPreview> 
   let table: Cell[][];
   try {
     if (["xlsx", "xls", "ods"].includes(ext)) table = parseWorkbook(await file.arrayBuffer());
-    else if (ext === "csv" || ext === "txt") table = parseCsv(await file.text());
+    else if (ext === "csv" || ext === "txt") table = parseCsv(decodeText(await file.arrayBuffer()));
     else return { error: "El archivo tiene que ser de Excel (.xlsx o .xls) o .csv." };
   } catch {
     return { error: "No pude leer el archivo. Probá guardarlo de nuevo como .xlsx." };
