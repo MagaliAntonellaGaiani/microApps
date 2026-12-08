@@ -6,7 +6,7 @@ Micro app para que bares, cafés y restaurantes tengan su menú online con códi
 
 - **Página de venta** (`/`) con la suscripción mensual ($6.900 por mes).
 - **Registro e inicio de sesión** (`/registro`, `/ingresar`).
-- **Panel del dueño** (`/panel`): categorías, platos con foto y precio, botón "sin stock", ordenar con flechitas.
+- **Panel del dueño** (`/panel`): categorías, platos con foto y precio, botón "sin stock", ordenar con flechitas y **carga desde Excel o CSV** (cualquier lista de precios: elegís qué columna es el plato, el precio y la categoría; hay planilla modelo en `/api/plantilla`).
 - **Mi local** (`/panel/ajustes`): nombre, logo, portada, color, WhatsApp, Instagram y dirección.
 - **Código QR** (`/panel/qr`): cartel listo para imprimir y descarga en PNG o SVG.
 - **Menú público** (`/m/nombre-del-local`): lo que ve el cliente al escanear.
