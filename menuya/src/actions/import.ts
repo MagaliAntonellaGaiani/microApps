@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireRestaurant } from "@/lib/auth";
-import { MAX_IMPORT_ROWS, firstFilledRow, type Cell } from "@/lib/menu-import";
+import { MAX_IMPORT_ROWS, cellText, firstFilledRow, type Cell } from "@/lib/menu-import";
 import { parseCsv, parseWorkbook } from "@/lib/spreadsheet";
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
@@ -43,7 +43,10 @@ export async function previewImport(formData: FormData): Promise<ImportPreview> 
 
   const start = firstFilledRow(table);
   if (start < 0) return { error: "El archivo está vacío." };
-  table = table.slice(0, start + MAX_IMPORT_ROWS + 1);
+  while (table[table.length - 1].every((c) => cellText(c) === "")) table.pop();
+  if (table.length - start > MAX_IMPORT_ROWS) {
+    return { error: `El archivo tiene más de ${MAX_IMPORT_ROWS} filas. Dividilo en varios archivos más chicos.` };
+  }
 
   const categories = await db.category.findMany({
     where: { restaurantId: restaurant.id },
